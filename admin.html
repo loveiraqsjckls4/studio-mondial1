@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الصور - ستوديو مونديال</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .generated-code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .copy-btn {
+            background: #27ae60;
+            margin-top: 1rem;
+        }
+
+        .copy-btn:hover {
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .instructions {
+            background: #e8f5e8;
+            border: 1px solid #27ae60;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .instructions h3 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructions ol {
+            padding-right: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #2980b9;
+        }
+
+        .preview-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .image-preview {
+            width: 200px;
+            height: 150px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+            background: #f8f9fa;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+        }
+
+        .image-preview .placeholder {
+            color: #999;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .form-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-images"></i> إدارة الصور</h1>
+            <p>أضف صور جديدة إلى معرض ستوديو مونديال</p>
+        </div>
+
+        <div class="content">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-right"></i>
+                العودة إلى الموقع الرئيسي
+            </a>
+
+            <div class="form-section">
+                <h2><i class="fas fa-plus-circle"></i> إضافة صورة جديدة</h2>
+                
+                <form id="imageForm">
+                    <div class="form-group">
+                        <label for="imageId">رقم الصورة (ID):</label>
+                        <input type="number" id="imageId" required min="1" placeholder="مثال: 1, 2, 3...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imagePath">مسار الصورة:</label>
+                        <input type="text" id="imagePath" required placeholder="مثال: images/wedding1.jpg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageTitle">عنوان الصورة:</label>
+                        <input type="text" id="imageTitle" required placeholder="مثال: حفل زفاف أحمد وفاطمة">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageDescription">وصف الصورة:</label>
+                        <textarea id="imageDescription" placeholder="مثال: جلسة تصوير رومانسية في الحديقة"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageCategory">فئة الصورة:</label>
+                        <select id="imageCategory" required>
+                            <option value="">اختر الفئة</option>
+                            <option value="wedding">أعراس</option>
+                            <option value="portrait">شخصية</option>
+                            <option value="event">مناسبات</option>
+                            <option value="commercial">تجاري</option>
+                        </select>
+                    </div>
+
+                    <div class="preview-section">
+                        <h3>معاينة الصورة:</h3>
+                        <div class="image-preview" id="imagePreview">
+                            <div class="placeholder">
+                                <i class="fas fa-image" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                                <p>أدخل مسار الصورة لرؤية المعاينة</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        <i class="fas fa-code"></i>
+                        إنشاء الكود
+                    </button>
+                </form>
+            </div>
+
+            <div class="form-section" id="codeSection" style="display: none;">
+                <h2><i class="fas fa-code"></i> الكود المُولد</h2>
+                <p>انسخ هذا الكود وأضفه إلى مصفوفة <code>galleryImages</code> في ملف <code>js/images.js</code>:</p>
+                
+                <div class="generated-code" id="generatedCode"></div>
+                
+                <button type="button" class="btn copy-btn" onclick="copyCode()">
+                    <i class="fas fa-copy"></i>
+                    نسخ الكود
+                </button>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> تعليمات الاستخدام</h3>
+                <ol>
+                    <li>ضع الصورة في مجلد <code>images/</code></li>
+                    <li>املأ النموذج أعلاه بتفاصيل الصورة</li>
+                    <li>اضغط على "إنشاء الكود" للحصول على الكود المطلوب</li>
+                    <li>انسخ الكود المُولد</li>
+                    <li>افتح ملف <code>js/images.js</code></li>
+                    <li>أضف الكود داخل مصفوفة <code>galleryImages</code></li>
+                    <li>احفظ الملف وحدث الصفحة</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('imageForm');
+        const codeSection = document.getElementById('codeSection');
+        const generatedCode = document.getElementById('generatedCode');
+        const imagePreview = document.getElementById('imagePreview');
+        const imagePathInput = document.getElementById('imagePath');
+
+        // معاينة الصورة عند تغيير المسار
+        imagePathInput.addEventListener('input', function() {
+            const imagePath = this.value.trim();
+            if (imagePath) {
+                imagePreview.innerHTML = `<img src="${imagePath}" alt="معاينة الصورة" onerror="showImageError()">`;
+            } else {
+                imagePreview.innerHTML = `
+                    <div class="placeholder">
+                        <i class="fas fa-image" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>أدخل مسار الصورة لرؤية المعاينة</p>
+                    </div>
+                `;
+            }
+        });
+
+        // دالة عرض خطأ الصورة
+        function showImageError() {
+            imagePreview.innerHTML = `
+                <div class="placeholder">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px; color: #e74c3c;"></i>
+                    <p style="color: #e74c3c;">لا يمكن تحميل الصورة<br>تأكد من صحة المسار</p>
+                </div>
+            `;
+        }
+
+        // معالج إرسال النموذج
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const imageId = document.getElementById('imageId').value;
+            const imagePath = document.getElementById('imagePath').value;
+            const imageTitle = document.getElementById('imageTitle').value;
+            const imageDescription = document.getElementById('imageDescription').value;
+            const imageCategory = document.getElementById('imageCategory').value;
+
+            // إنشاء الكود
+            const code = `    {
+        id: ${imageId},
+        src: '${imagePath}',
+        title: '${imageTitle}',
+        description: '${imageDescription}',
+        category: '${imageCategory}'
+    },`;
+
+            generatedCode.textContent = code;
+            codeSection.style.display = 'block';
+            codeSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // دالة نسخ الكود
+        function copyCode() {
+            const code = generatedCode.textContent;
+            navigator.clipboard.writeText(code).then(function() {
+                const copyBtn = document.querySelector('.copy-btn');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> تم النسخ!';
+                copyBtn.style.background = '#27ae60';
+                
+                setTimeout(function() {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = '';
+                }, 2000);
+            }).catch(function(err) {
+                alert('فشل في نسخ الكود. يرجى نسخه يدوياً.');
+            });
+        }
+
+        // تعبئة رقم ID تلقائياً
+        window.addEventListener('load', function() {
+            // يمكن تحسين هذا ليقترح الرقم التالي بناءً على الصور الموجودة
+            const nextId = Math.floor(Math.random() * 1000) + 1;
+            document.getElementById('imageId').value = nextId;
+        });
+    </script>
+</body>
+</html>
+
